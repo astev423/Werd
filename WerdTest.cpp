@@ -59,3 +59,62 @@ TEST(WerdTest, super_long_incorrect_guess) {
   ASSERT_EQ( false, game.guess("sdwjh7r2398jn32ueh78h398rbraifudsyfSA*Y(Y!(*#&@(*^#72191018___1u93219**$&$&$&$&$&@((*!@*(#ncjzx';'/.,.;;.[]{},))))") );
 }
 
+TEST(WerdTest, same_word_distance) {
+  Werd game("bob");
+  ASSERT_EQ( 0, game.distance("bob") );
+}
+
+TEST(WerdTest, diff_word_but_same_length_distance) {
+  Werd game("rob");
+  ASSERT_EQ( 1, game.distance("bob") );
+}
+
+TEST(WerdTest, diff_word_lengths_distance) {
+  Werd game("bob");
+  ASSERT_EQ( 3, game.distance("bobandrob") );
+}
+
+TEST(WerdTest, same_numbers_distance) {
+  Werd game("123456789");
+  ASSERT_EQ( 0, game.distance("123456789") );
+}
+
+TEST(WerdTest, diff_numbers_distance) {
+  Werd game("193459711");
+  ASSERT_EQ( 4, game.distance("123456789") );
+}
+
+TEST(WerdTest, diff_all_chars_distance) {
+  Werd game("234897DSAJ39847__)@!';;,.?");
+  ASSERT_EQ( 5, game.distance("23r897rSAJ39r47__)r!';;,.r") );
+}
+
+TEST(WerdTest, same_all_chars_distance) {
+  Werd game("234897DSAJ39847__)@!';;,.?");
+  ASSERT_EQ( 0, game.distance("234897DSAJ39847__)@!';;,.?") );
+}
+
+TEST(WerdTest, same_spaces_distance) {
+  Werd game("            ");
+  ASSERT_EQ( 0, game.distance("            ") );
+}
+
+TEST(WerdTest, same_underscores_distance) {
+  Werd game("___________________________________________________________________");
+  ASSERT_EQ( 0, game.distance("___________________________________________________________________") );
+}
+
+TEST(WerdTest, guess_way_bigger_distance) {
+  Werd game("");
+  ASSERT_EQ( 0, game.distance("jijrj23849(*UASD*(nqui12983123[];',,.))") );
+}
+
+TEST(WerdTest, guess_way_smaller_distance) {
+  Werd game("123456789PQO$@#*!&^@)!*$.,.;");
+  ASSERT_EQ( 28, game.distance("") );
+}
+
+TEST(WerdTest, test_five_guesses) {
+  Werd game("123456789PQO$@#*!&^@)!*$.,.;");
+  ASSERT_EQ( 28, game.distance("") );
+}

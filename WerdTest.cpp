@@ -160,3 +160,21 @@ TEST(WerdTest, test_many_guesses_of_varying_sizes) {
   game.guess("aaaob1232913712937");
   ASSERT_EQ( 2, game.guesses() );
 }
+
+TEST(WerdTest, test_empty_string_guesses) {
+  Werd game("");
+  game.guess("");
+  game.guess("");
+  game.guess("");
+  game.guess("");
+  ASSERT_EQ( 0, game.guesses() );
+}
+
+TEST(WerdTest, test_one_char_string_guesses) {
+  Werd game("1");
+  game.guess("1");
+  game.guess("1");
+  game.guess("1");
+  game.guess("1");
+  ASSERT_EQ( 1, game.guesses() );
+}

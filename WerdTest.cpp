@@ -114,7 +114,49 @@ TEST(WerdTest, guess_way_smaller_distance) {
   ASSERT_EQ( 28, game.distance("") );
 }
 
-TEST(WerdTest, test_five_guesses) {
-  Werd game("123456789PQO$@#*!&^@)!*$.,.;");
-  ASSERT_EQ( 28, game.distance("") );
+TEST(WerdTest, test_two_guesses) {
+  Werd game("bob");
+  game.guess("rob");
+  game.distance("job");
+  ASSERT_EQ( 2, game.guesses() );
+}
+
+TEST(WerdTest, test_zero_guesses) {
+  Werd game("bob");
+  ASSERT_EQ( 0, game.guesses() );
+}
+
+TEST(WerdTest, test_more_guesses_than_chars_in_secret) {
+  Werd game("bob");
+  game.guess("rob");
+  game.guess("job");
+  game.guess("job");
+  game.guess("job");
+  ASSERT_EQ( 3, game.guesses() );
+}
+
+TEST(WerdTest, test_guesses_of_differing_length_than_secret) {
+  Werd game("bob");
+  game.guess("jaa_______ob");
+  game.guess("jaaoaaaaaaaaa");
+  game.guess("aaaob1232913712937");
+  game.guess("aaaob1232913712937");
+  game.guess("aaaob1232913712937");
+  game.guess("aaaob1232913712937");
+  game.guess("aaaob1232913712937");
+  game.guess("aaaob1232913712937");
+  ASSERT_EQ( 0, game.guesses() );
+}
+
+TEST(WerdTest, test_many_guesses_of_varying_sizes) {
+  Werd game("1231231238124897");
+  game.guess("1231231238124897");
+  game.guess("2123");
+  game.guess("92219021");
+  game.guess("1231231238224827");
+  game.guess("aaaob1232913712937");
+  game.guess("aaaob1232913712937");
+  game.guess("aaaob1232913712937");
+  game.guess("aaaob1232913712937");
+  ASSERT_EQ( 2, game.guesses() );
 }
